@@ -7,7 +7,7 @@ The published decks linked from the repository README are in the repository root
 - [episode11_automated_driving_en.pdf](../episode11_automated_driving_en.pdf)
 - [episode11_automated_driving_de.pdf](../episode11_automated_driving_de.pdf)
 
-`fig/thumbnail.jpg` from the project folder is not included. It says "2000 miles"; this episode is about 1,000 miles.
+`fig/thumbnail.jpg` is the episode thumbnail, including the text "2000 miles", and is linked from the Episode 11 sections of the repository README.
 
 Rebuild the figures from this directory with `python3 make_episode11_figures.py`.
 Rebuild the slide PDFs with `./compile_slides.sh` (pdflatex). The script writes the PDFs into this directory.

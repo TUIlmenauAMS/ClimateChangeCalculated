@@ -14,6 +14,9 @@ Media Technology Channel:
 Climate Change Channel:
 [https://youtu.be/C0CYkwJbdSU](https://youtu.be/C0CYkwJbdSU)
 
+Episode thumbnail:
+![Episode thumbnail](ClimateChange11ModellingFiles/fig/thumbnail.jpg)
+
 Slides: [episode11_automated_driving_en.pdf](episode11_automated_driving_en.pdf)
 
 Python script: [one_trip_probability.py](ClimateChange11ModellingFiles/one_trip_probability.py)
@@ -74,6 +77,9 @@ This is a non-commercial channel. Questions and comments are welcome!
 
 Klimawandel Kanal:
 [https://youtu.be/DH7HJ8uwaJk](https://youtu.be/DH7HJ8uwaJk)
+
+Episode thumbnail:
+![Episode thumbnail](ClimateChange11ModellingFiles/fig/thumbnail.jpg)
 
 Slides: [episode11_automated_driving_de.pdf](episode11_automated_driving_de.pdf)
 
