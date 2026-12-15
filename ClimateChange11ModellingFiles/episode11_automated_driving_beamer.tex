@@ -1,0 +1,366 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Bilingual switch: compile twice.
+% English (default):  \newcommand{\ENDE}[2]{#1}
+% German:             \newcommand{\ENDE}[2]{#2}
+\providecommand{\ENDE}[2]{#1}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\sisetup{per-mode=symbol,detect-all}
+
+\title[Episode 11]{\ENDE{Highly Automated Driving:\\Engineering, Safety, and 1000 Miles in California}{Hochautomatisiertes Fahren:\\Technik, Sicherheit und 1000 Meilen in Kalifornien}}
+\author{Prof.\ Dr.-Ing.\ Gerald Schuller}
+\institute{\ENDE{Climate Change Calculated}{Klimawandel Nachgerechnet}\\TU Ilmenau}
+\date{Episode 11 \textbullet{} 2026}
+
+\newcommand{\source}[1]{\vfill{\tiny #1}}
+\newcommand{\fullfig}[2]{\begin{center}\includegraphics[width=0.96\textwidth,height=0.78\textheight,keepaspectratio]{#1}\\[-2pt]{\tiny #2\par}\end{center}}
+\newcommand{\sidefig}[2]{\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{#1}}
+
+\begin{document}
+
+% ---- Title ----
+\begin{frame}
+\titlepage
+\vspace{-8pt}
+\centering
+\ENDE{SAE (Society of Automotive Engineers) levels, regulation, crash statistics --- and a week of Tesla FSD (Full Self-Driving, Supervised) v13.}
+     {SAE-Stufen (SAE: Society of Automotive Engineers), Zulassung, Unfallstatistik --- und eine Woche Tesla FSD (Full Self-Driving, Supervised) v13.}\\[6pt]
+{\small\ENDE{Updated December 2026: Europe's approval vote, BMW and Mercedes offers, robotaxis in the Bay Area incl.\ the Tesla Cybercab, FSD in Taiyuan.}
+          {Aktualisiert Dezember 2026: die EU-Abstimmung, Angebote von BMW und Mercedes, Robotaxis in der Bay Area inkl.\ Tesla Cybercab, FSD in Taiyuan.}}
+\end{frame}
+
+% ---- Motivation ----
+\begin{frame}{\ENDE{Motivation: the low-hanging fruit, plus an extra incentive}{Motivation: die niedrig h\"angende Frucht, plus ein Extra-Anreiz}}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\ENDE{Electric cars are already the practical climate step in road transport:}
+     {Elektroautos sind schon der praktische Klimaschritt im Stra{\ss}enverkehr:}
+\begin{itemize}
+  \item \ENDE{about three times more energy-efficient than combustion cars}{rund dreimal energieeffizienter als Verbrenner}
+  \item \ENDE{cheaper to run; less maintenance}{g\"unstiger im Betrieb; weniger Wartung}
+  \item \ENDE{polluter-pays: no good reason left to buy a new ICE (internal combustion engine) car}{Verursacherprinzip: kein vern\"unftiger Grund mehr f\"ur einen neuen Verbrenner}
+\end{itemize}
+\vspace{6pt}
+\ENDE{\textbf{Highly automated driving} adds convenience and safety --- and it is much easier to add to an electric drivetrain.}
+     {\textbf{Hochautomatisiertes Fahren} addiert Komfort und Sicherheit --- und l\"asst sich an einen elektrischen Antrieb viel leichter anh\"angen.}
+\column{0.42\textwidth}
+\sidefig{photos/supercharger.jpg}{}
+\end{columns}
+\end{frame}
+
+% ---- The experiment ----
+\begin{frame}{\ENDE{A real-world test, not a laboratory demo}{Ein Feldversuch, kein Labor-Demo}}
+\begin{columns}[T,onlytextwidth]
+\column{0.60\textwidth}
+\begin{itemize}
+  \item \ENDE{End of October 2025, California}{Ende Oktober 2025, Kalifornien}
+  \item \ENDE{Tesla Model Y rental, FSD (Full Self-Driving, Supervised) v13}{Tesla Model Y Mietwagen, FSD (Full Self-Driving, Supervised) v13}
+  \item \ENDE{About}{Rund} \SI{1000}{\ENDE{miles}{Meilen}} $\approx$ \SI{1600}{km}
+  \item \ENDE{One week: SFO (San Francisco International Airport) $\rightarrow$ Asilomar $\rightarrow$ Santa Cruz $\rightarrow$ Stanford $\rightarrow$ Burlingame $\rightarrow$ Berkeley $\rightarrow$ SFO}{Eine Woche: SFO (Flughafen San Francisco) $\rightarrow$ Asilomar $\rightarrow$ Santa Cruz $\rightarrow$ Stanford $\rightarrow$ Burlingame $\rightarrow$ Berkeley $\rightarrow$ SFO}
+  \item \ENDE{\textbf{Takeover: parking only} --- it felt safe, smooth and relaxed}{\textbf{Eingriff: nur zum Parken} --- es f\"uhlte sich sicher, ruhig und entspannt an}
+\end{itemize}
+\vspace{8pt}
+{\small\ENDE{An anecdote is not a safety proof --- but it does tell us something. We will calculate what. First we need vocabulary.}{Eine Anekdote ist kein Sicherheitsbeweis --- aber sie sagt etwas aus. Wir rechnen nach, was. Zuerst die Begriffe.}}
+\column{0.38\textwidth}
+\centering\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{fig/california_route.png}
+\end{columns}
+\end{frame}
+
+% ---- SAE ----
+\begin{frame}[plain]
+\fullfig{fig/sae_levels.png}{\ENDE{Source: SAE (Society of Automotive Engineers) J3016. L0--L5 = Level 0--5; ODD = operational design domain. The legally important jump is L2 $\rightarrow$ L3, not the marketing name.}{Quelle: SAE (Society of Automotive Engineers) J3016. L0--L5 = Stufe 0--5; ODD = Operational Design Domain (festgelegter Einsatzbereich). Der rechtlich wichtige Sprung ist L2 $\rightarrow$ L3, nicht der Marketingname.}}
+\end{frame}
+
+\begin{frame}[plain]
+\fullfig{fig/product_classes.png}{\ENDE{Tesla FSD (Full Self-Driving, Supervised) is SAE Level 2 --- despite the name. NGP = Navigation Guided Pilot; ADS = Advanced Driving System (Huawei); ODD = operational design domain. Tesla Cybercab: robotaxi rides in Austin since 3 Sep 2026.}{Tesla FSD (Full Self-Driving, Supervised) ist SAE-Stufe 2 --- trotz des Namens. NGP = Navigation Guided Pilot; ADS = Advanced Driving System (Huawei); ODD = Operational Design Domain (Einsatzbereich). Tesla Cybercab: Robotaxi-Fahrten in Austin seit 3.\ Sep.\ 2026.}}
+\end{frame}
+
+\begin{frame}{\ENDE{Autopilot versus FSD (Full Self-Driving) --- the engineering distinction}{Autopilot versus FSD (Full Self-Driving) --- die technische Unterscheidung}}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\textbf{\ENDE{Autopilot / Travel Assist / \ldots}{Autopilot / Travel Assist / \ldots}}
+\begin{itemize}
+  \item \ENDE{Follows the lane}{Folgt der Spur}
+  \item \ENDE{Adaptive speed}{Adaptive Geschwindigkeit}
+  \item \ENDE{Cannot turn at junctions}{Kann an Kreuzungen nicht abbiegen}
+\end{itemize}
+\vspace{8pt}
+\textbf{FSD (Supervised)}
+\begin{itemize}
+  \item \ENDE{Can turn, take exits, stop at lights}{Kann abbiegen, Ausfahrten nehmen, an Ampeln halten}
+  \item \ENDE{City streets under supervision}{Stadtstra{\ss}en unter Aufsicht}
+  \item \ENDE{Still Level 2: you are the driver}{Immer noch Stufe 2: Sie sind der Fahrer}
+\end{itemize}
+\column{0.48\textwidth}
+\sidefig{photos/fsd_dashboard.jpg}{}
+\end{columns}
+\source{\ENDE{Tesla Support: Autopilot and FSD (Supervised). Comparable L2 (SAE Level 2) highway systems: VW Travel Assist, BMW Driving Assistant Professional, Mercedes Fahrassistenz-Paket Plus, Hyundai/Kia HDA 2 (Highway Driving Assist 2).}{Tesla Support: Autopilot und FSD (Supervised). Vergleichbare L2-Autobahnsysteme (L2 = SAE-Stufe 2): VW Travel Assist, BMW Driving Assistant Professional, Mercedes Fahrassistenz-Paket Plus, Hyundai/Kia HDA 2 (Highway Driving Assist 2).}}
+\end{frame}
+
+% ---- Engineering ----
+\begin{frame}[plain]
+\fullfig{fig/control_loop.png}{\ENDE{Human: eyes + brain + hands/feet. Machine: cameras + neural net + actuators.}{Mensch: Augen + Gehirn + H\"ande/F\"u{\ss}e. Maschine: Kameras + neuronales Netz + Aktoren.}}
+\end{frame}
+
+\begin{frame}[plain]
+\fullfig{fig/camera_lidar.png}{\ENDE{A Wiener-style fusion weights each sensor by its signal-to-noise. Extra sensors help only if they add independent information.}{Eine Wiener-artige Fusion gewichtet jeden Sensor nach seinem Signal-Rausch-Verh\"altnis. Extra-Sensoren helfen nur, wenn sie unabh\"angige Information liefern.}}
+\end{frame}
+
+% ---- Regulations ----
+\begin{frame}[plain]
+\fullfig{fig/regulations.png}{\ENDE{UN R171 / R157 = UN Regulations of the UNECE (United Nations Economic Commission for Europe). R171 = Level 2 DCAS (Driver Control Assistance Systems). R157 = Level 3 ALKS (Automated Lane Keeping Systems). EU 2022/1426 = Level 4 ADS (Automated Driving Systems), limited series. Germany: StVG (Road Traffic Act) + AFGBV (ordinance on approval and operation of autonomous vehicles). GTR = Global Technical Regulation; ODD = operational design domain.}{UN R171 / R157 = UN-Regelungen der UNECE (Wirtschaftskommission der Vereinten Nationen f\"ur Europa). R171 = Stufe 2 DCAS (Driver Control Assistance Systems, Fahrerassistenz mit Fahrerkontrolle). R157 = Stufe 3 ALKS (Automated Lane Keeping Systems, automatisierter Spurhalteassistent). EU 2022/1426 = Stufe 4 ADS (Automated Driving Systems, automatisierte Fahrsysteme), Kleinserie. Deutschland: StVG (Stra{\ss}enverkehrsgesetz) + AFGBV (Autonome-Fahrzeuge-Genehmigungs-und-Betriebs-Verordnung). GTR = Global Technical Regulation (globale technische Regelung); ODD = Einsatzbereich.}}
+\end{frame}
+
+\begin{frame}[plain]
+\fullfig{fig/europe_fsd_map.png}{\ENDE{Dutch RDW (Rijksdienst voor het Wegverkeer, vehicle authority) provisional approval, 10 April 2026 (Art.\ 39 Reg.\ (EU) 2018/858). By 4 December 2026, 12 EU states allow ``Tesla Assisted Driving'' (formerly FSD, Full Self-Driving, Supervised) --- not yet Germany. EU-wide vote possible on 15 December.}{Vorl\"aufige Genehmigung der RDW (Rijksdienst voor het Wegverkeer, niederl\"andische Zulassungsbeh\"orde), 10.\ April 2026 (Art.\ 39 VO (EU) 2018/858). Bis 4.\ Dezember 2026 erlauben 12 EU-Staaten ``Tesla Assisted Driving'' (fr\"uher FSD, Full Self-Driving, Supervised) --- Deutschland noch nicht. EU-weite Abstimmung m\"oglich am 15.\ Dezember.}}
+\end{frame}
+
+
+% ---- Europe update December 2026 (NEW) ----
+\begin{frame}[plain]
+\fullfig{fig/europe_timeline.png}{\ENDE{Status 4 December 2026. Renamed on regulators' request: ``Tesla Assisted Driving''. The driver stays fully responsible. EU-wide approval needs 15 of 27 states and 65\,\% of the population; the 12 approving states hold $\approx$29\,\%, with France $\approx$44\,\%. RDW = Dutch vehicle authority; WP.29 = UN World Forum for Harmonization of Vehicle Regulations; AFGBV = German autonomous-vehicle ordinance; BMV = German Federal Ministry of Transport; KBA = Kraftfahrt-Bundesamt (German Federal Motor Transport Authority); TCMV = Technical Committee on Motor Vehicles (EU); DCAS = Driver Control Assistance Systems.}{Stand 4.\ Dezember 2026. Auf Wunsch der Beh\"orden umbenannt: ``Tesla Assisted Driving''. Der Fahrer bleibt voll verantwortlich. Eine EU-weite Genehmigung braucht 15 von 27 Staaten und 65\,\% der Bev\"olkerung; die 12 zustimmenden Staaten haben $\approx$29\,\%, mit Frankreich $\approx$44\,\%. RDW = niederl\"andische Zulassungsbeh\"orde; WP.29 = UN-Weltforum f\"ur die Harmonisierung von Fahrzeugvorschriften; AFGBV = Autonome-Fahrzeuge-Genehmigungs-und-Betriebs-Verordnung; BMV = Bundesministerium f\"ur Verkehr; KBA = Kraftfahrt-Bundesamt; TCMV = Technischer Ausschuss Kraftfahrzeuge (EU); DCAS = Driver Control Assistance Systems.}}
+\end{frame}
+
+% ---- BMW / Mercedes (NEW) ----
+\begin{frame}[plain]
+\fullfig{fig/bmw_mercedes_offers.png}{\ENDE{Both are SAE Level 2: the driver remains responsible. DCAS = Driver Control Assistance Systems (UN R171); KBA = Kraftfahrt-Bundesamt (German Federal Motor Transport Authority). Sources: BMW Group price list Nov 2026 and newsroom; Mercedes-Benz Media 20 Nov 2026.}{Beide sind SAE-Stufe 2: der Fahrer bleibt verantwortlich. DCAS = Driver Control Assistance Systems (UN R171); KBA = Kraftfahrt-Bundesamt. Quellen: BMW-Preisliste Nov.\ 2026 und BMW Group Newsroom; Mercedes-Benz Media 20.\ Nov.\ 2026.}}
+\end{frame}
+
+% ---- Safety ----
+\begin{frame}[plain]
+\fullfig{fig/fatality_baseline.png}{\ENDE{NHTSA (US National Highway Traffic Safety Administration) 2024: 39\,254 deaths, 1.19 per 100 million miles. Destatis (Federal Statistical Office) / BASt (Federal Highway Research Institute) 2024: 2\,770 deaths, $\approx$ 3.8 per billion vehicle-km.}{NHTSA (US-Verkehrssicherheitsbeh\"orde) 2024: 39\,254 Tote, 1,19 je 100 Millionen Meilen. Destatis (Statistisches Bundesamt) / BASt (Bundesanstalt f\"ur Stra{\ss}enwesen) 2024: 2\,770 Tote, $\approx$ 3,8 je Milliarde Fahrzeugkilometer.}}
+\end{frame}
+
+\begin{frame}[plain]
+\fullfig{fig/safety_tesla_miles.png}{\ENDE{Tesla Vehicle Safety Report, rolling 12 months, mid-2026. Reuters / UMTRI (University of Michigan Transportation Research Institute): crash-type matching still inflates the headline ratio.}{Tesla Vehicle Safety Report, gleitende 12 Monate, Mitte 2026. Reuters / UMTRI (University of Michigan Transportation Research Institute): die Unfalldefinition bl\"aht das Schlagzeilen-Verh\"altnis weiter auf.}}
+\end{frame}
+
+\begin{frame}[plain]
+\fullfig{fig/safety_waymo.png}{\ENDE{IIHS (Insurance Institute for Highway Safety) 2026 matched study; Waymo Safety Impact through March 2026 (company analysis, 220 million driverless miles).}{IIHS-Studie 2026 (Insurance Institute for Highway Safety), gematcht; Waymo Safety Impact bis M\"arz 2026 (Unternehmensanalyse, 220 Millionen fahrerlose Meilen).}}
+\end{frame}
+
+\begin{frame}[plain]
+\fullfig{fig/one_trip_probability.png}{\ENDE{Personal experience with FSD (Full Self-Driving, Supervised), still SAE Level 2. ``Rule of three'': with zero events in $n$ miles, the 95\,\% upper bound of the rate is $\approx 3/n$ (Poisson).}{Pers\"onliche Erfahrung mit FSD (Full Self-Driving, Supervised), weiterhin SAE-Stufe 2. ``Dreierregel'': bei null Ereignissen auf $n$ Meilen liegt die 95-\%-Obergrenze der Rate bei $\approx 3/n$ (Poisson).}}
+\end{frame}
+
+% ---- Video chapter title ----
+\begin{frame}{\ENDE{California, narrated}{Kalifornien, kommentiert}}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\ENDE{What follows is my own footage, in time order.}{Es folgt mein eigenes Material, in zeitlicher Reihenfolge.}
+\vspace{8pt}
+\begin{itemize}
+  \item Supercharger
+  \item \ENDE{Highway interchanges}{Autobahnkreuze}
+  \item \ENDE{Night mountain road}{Bergfahrt bei Nacht}
+  \item Monterey / Asilomar
+  \item Santa Cruz, \ENDE{4-way stop}{Vierwege-Halt}
+  \item Silicon Valley / San Francisco
+  \item \ENDE{Police / emergency vehicle}{Polizei / Einsatzfahrzeug}
+  \item SFO (\ENDE{San Francisco Airport}{Flughafen San Francisco})
+\end{itemize}
+\vspace{6pt}
+{\small\ENDE{I remained the legal driver the whole time.}{Ich blieb die ganze Zeit der rechtliche Fahrer.}}
+\column{0.48\textwidth}
+\sidefig{photos/fsd_dashboard.jpg}{}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\ENDE{The car, and where it took me}{Das Auto, und wohin es mich brachte}}
+\begin{columns}[c,onlytextwidth]
+\column{0.48\textwidth}
+\sidefig{photos/tesla_hotel.jpg}{}
+{\tiny\ENDE{Model Y at the hotel, night}{Model Y vor dem Hotel, nachts}}
+\column{0.48\textwidth}
+\sidefig{photos/asilomar_tesla.jpg}{}
+{\tiny Asilomar}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\ENDE{Charging is part of the workflow}{Laden geh\"ort zum Ablauf}}
+\begin{center}
+\includegraphics[height=0.72\textheight,keepaspectratio]{photos/supercharger.jpg}
+\end{center}
+\end{frame}
+
+\begin{frame}{\ENDE{Bay Area traffic is the hard case}{Der Bay-Area-Verkehr ist der harte Fall}}
+\begin{center}
+\includegraphics[height=0.72\textheight,keepaspectratio]{photos/bayarea_highway.jpg}
+\end{center}
+\end{frame}
+
+
+% ---- New trips 2026: robotaxi Bay Area (NEW) ----
+\begin{frame}{\ENDE{New trip: robotaxi rides, San Francisco Bay Area (Sep 2026)}{Neue Reise: Robotaxi-Fahrten, San Francisco Bay Area (Sep.\ 2026)}}
+\begin{columns}[T,onlytextwidth]
+\column{0.64\textwidth}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{photos/robotaxi_red_modely.jpg}\\[-1pt]
+{\tiny\ENDE{Tesla Robotaxi: red Model Y}{Tesla-Robotaxi: rotes Model Y}}
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{photos/cybercab.jpg}\\[-1pt]
+{\tiny\ENDE{A parked Cybercab test vehicle, Mountain View}{Cybercab-Testfahrzeug, Mountain View}}
+\end{columns}
+\vspace{5pt}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{photos/robotaxi_sfo.jpg}\\[-1pt]
+{\tiny\ENDE{SFO pick-up area: a Model Y robotaxi waiting}{Abholbereich SFO: ein Model-Y-Robotaxi wartet}}
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{photos/robotaxi_interior.jpg}\\[-1pt]
+{\tiny\ENDE{On board: the car's own view of the road}{An Bord: die eigene Sicht des Autos auf die Stra{\ss}e}}
+\end{columns}
+\column{0.34\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}\footnotesize
+  \item \ENDE{16--19 Sep 2026: \textbf{6 robotaxi rides} between SFO (San Francisco Airport), the hotel and UC Berkeley.}{16.--19.\ Sep.\ 2026: \textbf{6 Robotaxi-Fahrten} zwischen SFO (Flughafen San Francisco), Hotel und UC Berkeley.}
+  \item \ENDE{\textbf{A safety driver sat at the wheel} --- in California, Tesla's Bay Area robotaxi is \emph{not} driverless.}{\textbf{Ein Sicherheitsfahrer sa{\ss} am Steuer} --- in Kalifornien f\"ahrt Teslas Robotaxi in der Bay Area \emph{nicht} fahrerlos.}
+  \item \ENDE{Smooth; slowed down at speed bumps.}{Ruhig; bremste vor Bodenschwellen ab.}
+\end{itemize}
+\vspace{2pt}
+\includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{fig/robotaxi_price.png}
+\end{columns}
+\source{\ENDE{Photos: \href{https://photos.app.goo.gl/smHTHGp1R68JftEv8}{my Google Photos album ``2026-09RobotaxiSFO''}. Price comparison from my travel notes (hotel $\rightarrow$ UC Berkeley).}{Fotos: \href{https://photos.app.goo.gl/smHTHGp1R68JftEv8}{mein Google-Photos-Album ``2026-09RobotaxiSFO''}. Preisvergleich aus meinen Reisenotizen (Hotel $\rightarrow$ UC Berkeley).}}
+\end{frame}
+
+% ---- New trips 2026: Taiyuan (NEW) ----
+\begin{frame}{\ENDE{New trip: Tesla FSD in Taiyuan, China (Oct 2026)}{Neue Reise: Tesla FSD in Taiyuan, China (Okt.\ 2026)}}
+\begin{columns}[T,onlytextwidth]
+\column{0.60\textwidth}
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{photos/taiyuan_fsd_street.jpg}\\[-1pt]
+{\tiny\ENDE{City traffic in Taiyuan, FSD visualisation on the screen (still from my video)}{Stadtverkehr in Taiyuan, FSD-Visualisierung auf dem Bildschirm (Standbild aus meinem Video)}}\\[4pt]
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth,height=0.21\textheight,keepaspectratio]{photos/taiyuan_tesla_store.jpg}\\[-1pt]
+{\tiny\ENDE{At the Tesla store in Taiyuan}{Im Tesla-Store in Taiyuan}}
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth,height=0.21\textheight,keepaspectratio]{photos/taiyuan_fsd_garage.jpg}\\[-1pt]
+{\tiny\ENDE{Start in the underground garage}{Start in der Tiefgarage}}
+\end{columns}
+\column{0.38\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}\footnotesize
+  \item \ENDE{2 Oct 2026: the Tesla store offered a test drive ``around the block'' (about 16:45--17:20).}
+             {2.\ Okt.\ 2026: der Tesla-Store bot eine Probefahrt ``um den Block'' an (etwa 16:45--17:20).}
+  \item \ENDE{\textbf{Part of the way the car drove itself} on FSD (Full Self-Driving, Supervised). The Tesla driver switched FSD off whenever she wanted to drive more aggressively.}
+             {\textbf{Einen Teil der Strecke fuhr das Auto selbst} mit FSD (Full Self-Driving, Supervised). Die Tesla-Fahrerin schaltete FSD ab, wenn sie sportlicher fahren wollte.}
+  \item \ENDE{Same SAE Level 2 as in California --- but in a very different traffic culture.}
+             {Dieselbe SAE-Stufe 2 wie in Kalifornien --- aber in einer ganz anderen Verkehrskultur.}
+  \item \ENDE{\textbf{4 Dec 2026:} Tesla starts rolling out ``Tesla Assisted Driving'' to owners in China: Level 2, hands on the wheel, \textyen64\,000 one-time, AI4 cars only (Tesla's 4th-gen.\ computer).}
+             {\textbf{4.\ Dez.\ 2026:} Tesla beginnt, ``Tesla Assisted Driving'' an Besitzer in China auszuliefern: Stufe 2, H\"ande am Lenkrad, \textyen64\,000 einmalig, nur AI4-Fahrzeuge (Teslas Rechner der 4.\ Gen.).}
+\end{itemize}
+\end{columns}
+{\tiny \href{https://photos.app.goo.gl/kPugQGLkN3Skqf597}{\ENDE{My videos: Google Photos album ``2026-10Tesla\_FSD\_Taiyuan''}{Meine Videos: Google-Photos-Album ``2026-10Tesla\_FSD\_Taiyuan''}} \textbullet{} \ENDE{China rollout: Electrek, 4 Dec 2026; Tesla China.}{China-Auslieferung: Electrek, 4.\ Dez.\ 2026; Tesla China.}}
+\end{frame}
+
+% ---- Current state ----
+\begin{frame}[plain]
+\fullfig{fig/outlook.png}{\ENDE{KBA = Kraftfahrt-Bundesamt (German Federal Motor Transport Authority); DCAS = Driver Control Assistance Systems; UN R171 = UNECE regulation for DCAS. Cybercab: Tesla Q3 2026 Update; Tesla, 3 Dec 2026.}{KBA = Kraftfahrt-Bundesamt; DCAS = Driver Control Assistance Systems (Fahrerassistenz mit Fahrerkontrolle); UN R171 = UNECE-Regelung f\"ur DCAS. Cybercab: Tesla Q3 2026 Update; Tesla, 3.\ Dez.\ 2026.}}
+\end{frame}
+
+\begin{frame}{\ENDE{What is still missing for full autonomy}{Was f\"ur volle Autonomie noch fehlt}}
+\begin{itemize}
+  \item \ENDE{\textbf{Parking at a unique home or destination} --- onboard learning, not only fleet averaging}{\textbf{Parken an einem einzigartigen Zuhause oder Ziel} --- Lernen an Bord, nicht nur Flottenmittelung}
+  \item \ENDE{Unsupervised operation: the maker, not the driver, must be the fallback}{Un\"uberwachter Betrieb: der Hersteller, nicht der Fahrer, muss die R\"uckfallebene sein}
+  \item \ENDE{Weather, construction, emergency vehicles, unmarked roads}{Wetter, Baustellen, Einsatzfahrzeuge, unmarkierte Stra{\ss}en}
+  \item \ENDE{A comparable, independently audited crash statistic}{Eine vergleichbare, unabh\"angig gepr\"ufte Unfallstatistik}
+  \item \ENDE{In Europe: one EU-wide decision instead of a chain of national recognitions --- possibly on 15 Dec 2026}{In Europa: eine EU-weite Entscheidung statt einer Kette nationaler Anerkennungen --- m\"oglicherweise am 15.\ Dezember 2026}
+\end{itemize}
+\vspace{10pt}
+\ENDE{Fleet learning converges toward the \emph{average} of many human drivers. Local, rare situations still need local data.}
+     {Flottenlernen konvergiert gegen den \emph{Mittelwert} vieler menschlicher Fahrer. Lokale, seltene Situationen brauchen lokale Daten.}
+\end{frame}
+
+\begin{frame}{\ENDE{Outlook}{Ausblick}}
+\begin{itemize}
+  \item \ENDE{\textbf{Consumer cars:} Level 2+ is winning over Level 3. Mercedes and BMW have paused or dropped Level 3 on new models.}{\textbf{Privat-Pkw:} Stufe 2+ gewinnt gegen Stufe 3. Mercedes und BMW haben Stufe 3 bei neuen Modellen pausiert oder gestrichen.}
+  \item \ENDE{\textbf{Robotaxis:} Level 4 works in mapped cities (Waymo; Tesla Cybercab without steering wheel or pedals, rides in Austin since Sep 2026; China: Baidu, WeRide, Pony). My Bay Area Tesla robotaxi still had a safety driver. Waymo plans fully autonomous service in Munich for 2027.}{\textbf{Robotaxis:} Stufe 4 funktioniert in kartierten St\"adten (Waymo; Tesla Cybercab ohne Lenkrad und Pedale, Fahrten in Austin seit Sep.\ 2026; China: Baidu, WeRide, Pony). Mein Tesla-Robotaxi in der Bay Area hatte noch einen Sicherheitsfahrer. Waymo plant fahrerlosen Dienst in M\"unchen f\"ur 2027.}
+  \item \ENDE{\textbf{EU:} UN R171 (UNECE regulation for DCAS, Driver Control Assistance Systems) Series 02 (expected in force $\approx$ 27 Dec 2026) turns supervised city driving into a standard approval path; EU-wide Tesla vote possible 15 Dec 2026.}{\textbf{EU:} UN R171 (UNECE-Regelung f\"ur DCAS, Driver Control Assistance Systems) Serie 02 (Inkrafttreten erwartet $\approx$ 27.\ Dez.\ 2026) macht \"uberwachtes Stadtfahren zu einem regul\"aren Zulassungsweg; EU-weite Tesla-Abstimmung m\"oglich am 15.\ Dez.\ 2026.}
+  \item \ENDE{\textbf{China:} Tesla began rolling out ``Tesla Assisted Driving'' (Level 2, hands on) on 4 Dec 2026.}{\textbf{China:} Tesla begann am 4.\ Dez.\ 2026 mit der Auslieferung von ``Tesla Assisted Driving'' (Stufe 2, H\"ande am Lenkrad).}
+  \item \ENDE{\textbf{Climate:} autonomy is a multiplier for electric cars --- convenience, smoother driving, later perhaps fewer parked cars. Rebound (more kilometres) is the risk.}{\textbf{Klima:} Autonomie ist ein Multiplikator f\"ur E-Autos --- Komfort, ruhigeres Fahren, sp\"ater vielleicht weniger parkende Autos. Rebound (mehr Kilometer) ist das Risiko.}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{\ENDE{Conclusions}{Schlussfolgerungen}}
+\begin{enumerate}
+  \item \ENDE{Name $\neq$ SAE level. FSD (Full Self-Driving, Supervised) is Level 2.}{Name $\neq$ SAE-Stufe. FSD (Full Self-Driving, Supervised) ist Stufe 2.}
+  \item \ENDE{The legal jump is Level 2 $\rightarrow$ Level 3: who is responsible while the system is on.}{Der rechtliche Sprung ist Stufe 2 $\rightarrow$ Stufe 3: wer haftet, solange das System an ist.}
+  \item \ENDE{My 1000 miles: smooth, confident, no risky situation --- critical moments are rare (below about 1 per 333 miles), but crash rates need millions of miles.}{Meine 1000 Meilen: ruhig, souver\"an, keine riskante Situation --- kritische Momente sind selten (unter etwa 1 pro 333 Meilen), aber Unfallraten brauchen Millionen Meilen.}
+  \item \ENDE{Company safety reports need apples-to-apples crash definitions. Independent Level 4 data (Waymo / IIHS) is currently the cleaner evidence.}{Herstellerberichte brauchen gleiche Unfalldefinitionen. Unabh\"angige Stufe-4-Daten (Waymo / IIHS) sind derzeit die sauberere Evidenz.}
+  \item \ENDE{EVs (electric vehicles) remain the climate step. Automation is the extra incentive --- and it is arriving as software.}{E-Autos bleiben der Klimaschritt. Automatisierung ist der Extra-Anreiz --- und sie kommt als Software.}
+\end{enumerate}
+\end{frame}
+
+% ---- References ----
+\begin{frame}{\ENDE{References I}{Quellen I}}
+\scriptsize
+\begin{itemize}
+  \item SAE J3016, \href{https://www.sae.org/standards/content/j3016_202104/}{sae.org}
+  \item NHTSA, 2024 FARS (Fatality Analysis Reporting System) / 2025 early estimates: 1.19 then 1.10 fatalities per 100 million VMT (vehicle miles travelled), \href{https://www.nhtsa.gov/press-releases/traffic-deaths-2025-early-estimates-2024-annual}{nhtsa.gov}
+  \item Destatis, Unfallbilanz 2024; BASt VU-Daten (fatality rate per billion Fz$\cdot$km)
+  \item UNECE UN R157 (ALKS), UN R171 (DCAS); EU 2022/1426 (ADS)
+  \item Tesla Support, Autopilot and FSD (Supervised); Tesla Vehicle Safety Report / FSD Safety
+  \item Dutch RDW type approval, 10 April 2026; national recognitions in 12 EU states by 4 Dec 2026 (tracker: \href{https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/}{tesla-mag.com})
+\end{itemize}
+\end{frame}
+
+\begin{frame}{\ENDE{References II}{Quellen II}}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item IIHS, July 2026: Waymo driverless crash involvement vs matched humans
+  \item Waymo Safety Impact, through March 2026 (220 million fully autonomous miles)
+  \item Reuters, 28 May 2026: Tesla AI trainers / safety-stat methodology (UMTRI reanalysis)
+  \item IEA (International Energy Agency), Autonomous vehicles analysis, 2026 (Level 3 commercial stall; robotaxi scale-up)
+  \item Tesla Europe FSD safety notes (company data)
+  \item \ENDE{Tesla Cybercab:}{Tesla Cybercab:} Tesla Q3 2026 Update (21 Oct 2026); \href{https://insideevs.com/news/817725/tesla-cybercab-a-few-sales-this-month/}{insideevs.com}, 3 Dec 2026; \href{https://robotaxiny.com/cybercab}{robotaxiny.com/cybercab}
+\end{itemize}
+
+\vspace{1pt}
+\textbf{\ENDE{Added December 2026}{Erg\"anzt im Dezember 2026}}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \ENDE{German Federal Ministry of Transport (BMV), 6 Oct 2026:}{Bundesverkehrsministerium (BMV), 6.\ Okt.\ 2026:} \href{https://www.bmv.de/SharedDocs/DE/Artikel/StV/Digitalisierung-der-Mobilitaet/aktueller-stand-tesla-assistenzsysteme.html}{bmv.de}
+  \item \ENDE{Italian Ministry of Infrastructure and Transport, 20 Nov 2026:}{Italienisches Infrastruktur- und Verkehrsministerium, 20.\ Nov.\ 2026:} \href{https://mit.gov.it/index.php/comunicazione/news/guida-assistita-libera-del-mit-al-sistema-tesla}{mit.gov.it}
+  \item \ENDE{French transport ministry, 4 Dec 2026:}{Franz\"osisches Verkehrsministerium, 4.\ Dez.\ 2026:} \href{https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement}{ecologie.gouv.fr}; Reuters, 4 Dec 2026
+  \item \ENDE{TCMV agenda 15 Dec 2026 (``with possible vote''):}{TCMV-Tagesordnung 15.\ Dez.\ 2026 (``mit m\"oglicher Abstimmung''):} \href{https://notanfsdtracker.com/tesla-fsd-supervised-tad-eu-vote-tcmv-15-december}{notanfsdtracker.com}
+  \item \ENDE{UN R171 Series 02, adopted WP.29 June 2026:}{UN R171 Serie 02, angenommen WP.29 Juni 2026:} \href{https://unece.org/sites/default/files/2026-06/ECE-TRANS-WP.29_2026-86e.pdf}{unece.org}; \ENDE{entry into force $\approx$ 27 Dec 2026 (UK DfT, Department for Transport, FOI reply 9 Nov 2026)}{Inkrafttreten $\approx$ 27.\ Dez.\ 2026 (UK DfT, Verkehrsministerium, FOI-Auskunft 9.\ Nov.\ 2026)}
+  \item \ENDE{UN GTR No.\ 26 on ADS, June 2026:}{UN GTR Nr.\ 26 zu ADS, Juni 2026:} \href{https://unece.org/sites/default/files/2026-10/ECE-TRANS-180-Add.26e.pdf}{unece.org}
+  \item \ENDE{Mercedes-Benz Media, 20 Nov 2026, KBA approval MB.DRIVE ASSIST PRO:}{Mercedes-Benz Media, 20.\ Nov.\ 2026, KBA-Zulassung MB.DRIVE ASSIST PRO:} \href{https://media.mercedes-benz.com/article/20b8a6c7-b424-4225-af81-2b7d2cf89e21}{media.mercedes-benz.com}
+  \item \ENDE{BMW Group, urban assistance from 2027:}{BMW Group, City-Assistenz ab 2027:} \href{https://newsroom.bmwgroup.com/global/bmw-to-expand-urban-driver-assistance-functions-from-2027/}{newsroom.bmwgroup.com}; \ENDE{BMW iX3 price list Nov 2026 (€1,450)}{BMW-iX3-Preisliste Nov.\ 2026 (1.450 €)}
+  \item \ENDE{Qualcomm \& BMW, Snapdragon Ride Pilot:}{Qualcomm \& BMW, Snapdragon Ride Pilot:} \href{https://www.businesswire.com/news/home/20250905530382/en/}{businesswire.com}
+  \item \ENDE{Waymo in Munich:}{Waymo in M\"unchen:} \href{https://waymo.com/waymo-in-germany/}{waymo.com}; \ENDE{Electrek, 4 Dec 2026, Tesla Assisted Driving in China:}{Electrek, 4.\ Dez.\ 2026, Tesla Assisted Driving in China:} \href{https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/}{electrek.co}
+  \item \ENDE{My photo albums:}{Meine Fotoalben:} \ENDE{Robotaxi Bay Area}{Robotaxi Bay Area} \href{https://photos.app.goo.gl/smHTHGp1R68JftEv8}{photos.app.goo.gl/smHTHGp1R68JftEv8} \textbullet{} \ENDE{Tesla FSD Taiyuan}{Tesla FSD Taiyuan} \href{https://photos.app.goo.gl/kPugQGLkN3Skqf597}{photos.app.goo.gl/kPugQGLkN3Skqf597}
+\end{itemize}
+\vspace{2pt}
+\ENDE{Slides, figures, and the probability script:}{Folien, Abbildungen und das Wahrscheinlichkeits-Skript:}
+\href{https://github.com/TUIlmenauAMS/ClimateChangeCalculated}{github.com/TUIlmenauAMS/ClimateChangeCalculated}
+\end{frame}
+
+\begin{frame}
+\centering
+{\LARGE\ENDE{Thank you.}{Vielen Dank.}}
+\vspace{0.5cm}
+
+\ENDE{Climate Change Calculated}{Klimawandel Nachgerechnet}\\[4pt]
+{\small youtube.com/@profdr-inggschuller-climat9347}\\
+{\small youtube.com/@profdr-inggschuller-klimaw8070}
+\vspace{0.45cm}
+
+\ENDE{Questions in the comments are welcome.}{Fragen in den Kommentaren sind willkommen.}
+\end{frame}
+
+\end{document}
